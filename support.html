@@ -1,70 +1,215 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nookbond 支持 · Support</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nookbond — Support &amp; FAQ</title>
+  <style>
+    :root {
+      --bg: #F7F4E9;
+      --surface: #FFFDF8;
+      --ink: #263328;
+      --muted: #5E6B60;
+      --accent: #46634A;
+      --warm: #8B6248;
+      --border: rgba(139, 98, 72, 0.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand-title {
+      font-family: "New York", Georgia, "Songti SC", serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub { font-size: 13px; color: var(--muted); margin: 0; }
+    .lang-tabs {
+      display: inline-flex;
+      background: #EFE8DC;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .lang-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-tab[aria-selected="true"] { background: var(--accent); color: #F7F4E9; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-family: "New York", Georgia, "Songti SC", serif;
+      font-size: 19px;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    p { margin: 0 0 10px; color: var(--ink); font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .contact-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #F7F4E9;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
 </head>
 <body>
-  <main>
-    <div class="brandsmall">Nookbond · 专注秘境</div>
-    <h1>支持 <span style="color:var(--ink-soft);font-size:1.1rem;">/ Support</span></h1>
-    <p class="meta">在这里找到常见问题的答案。找不到答案？写信给我们：<a href="mailto:lijun010@qq.com">lijun010@qq.com</a></p>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1 class="brand-title" id="pageTitle">Nookbond Support</h1>
+        <p class="brand-sub" id="pageSub">Spatial Focus &amp; Ambient Soundscapes</p>
+      </div>
+      <div class="lang-tabs" role="tablist" aria-label="Language">
+        <button class="lang-tab" id="tab-en" role="tab" aria-selected="true" aria-controls="panel-en" onclick="setLang('en')">English</button>
+        <button class="lang-tab" id="tab-zh" role="tab" aria-selected="false" aria-controls="panel-zh" onclick="setLang('zh')">中文</button>
+      </div>
+    </header>
 
-    <div class="nav">
-      <a href="index.html">首页 / Home</a>
-      <a href="privacy.html">隐私政策 / Privacy</a>
-    </div>
+    <!-- ENGLISH PANEL (Default) -->
+    <main id="panel-en" class="panel active" role="tabpanel" aria-labelledby="tab-en">
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p>Need help with Nookbond, backups, or your subscription? Reach out by email and include your iOS version and app version (found in <strong>Settings › About Nookbond</strong>).</p>
+        <!-- TODO: Replace YOUR_SUPPORT_EMAIL@example.com with your real support email -->
+        <a class="contact-btn" href="mailto:lijun010@qq.com?subject=Nookbond%20Support">Email Support</a>
+      </section>
 
-    <h2>常见问题 / FAQ</h2>
+      <section class="card">
+        <h2>Where is my data kept? How do I back up?</h2>
+        <p>Locally on your device only — nothing is uploaded. Export a full ZIP backup (including focus sessions, personal nooks, and scene snapshots) from <strong>Settings › Local Data &amp; Privacy</strong> whenever you like, and import it back on any device. Clearing local history never affects your Pro subscription.</p>
+      </section>
 
-    <details open>
-      <summary>Nookbond 是什么？<span class="mask">What is Nookbond?</span></summary>
-      <p>一款面向深度专注的数字自习室：在图书馆、咖啡馆、木屋、个人工作室与云中书房等空间中挑选地标与席位入座，聆听沉浸环境声景，打开全屏翻页伴学钟进入心流，完成后把本次专注盖印成地标邮票收进专注手账。</p>
-      <p class="en">A digital study room for deep work: pick a landmark and seat across Library, Café, Cabin, Studio, and Sky Study, listen to immersive ambient soundscapes, focus with a full-screen flip desk clock, and stamp each finished session into your chronicle.</p>
-    </details>
+      <section class="card">
+        <h2>Free vs. Pro?</h2>
+        <p>The free tier includes core focus features, 3 free Zen landmarks (9 Spots), basic ambient soundscapes, local focus logging, and 1 personal nook in the Library (with timed previews of Pro music channels). <strong>Nookbond Pro</strong> unlocks all 14 Pro landmarks, the full soundscape &amp; music library, and unlimited personal nooks across all spaces. Pricing and auto-renewal terms are clearly shown in-app and on the App Store.</p>
+      </section>
 
-    <details>
-      <summary>锁屏后音频会继续播放吗？<span class="mask">Will sound keep playing when the screen is locked?</span></summary>
-      <p>会。Nookbond 支持后台音频播放，锁屏或切到其他 App 时声景与计时会照常运行。如果遇到中断，请确认系统未开启媒体静音；来电结束后回到 App 即可恢复。</p>
-      <p class="en">Yes — with background audio enabled, soundscapes and timers keep running while locked or switching apps. If audio stops, check that media isn't muted and simply return to the app after a call.</p>
-    </details>
+      <section class="card">
+        <h2>How do I manage, cancel, or restore my subscription?</h2>
+        <p>All subscriptions are managed securely through your Apple Account. To change plans or cancel auto-renewal, open iOS <strong>Settings › Apple Account › Subscriptions</strong> (or tap <strong>Manage Subscription</strong> inside Nookbond Pro). If you reinstall Nookbond or switch devices, tap <strong>Restore Purchases</strong> on the Pro screen.</p>
+      </section>
 
-    <details>
-      <summary>如何取消或更换订阅？<span class="mask">How do I manage my subscription?</span></summary>
-      <p>订阅由 Apple 管理：打开「设置 › Apple ID › 订阅」，找到 Nookbond 即可查看、换档或取消。取消将在当前计费周期结束后生效。</p>
-      <p class="en">Subscriptions are managed by Apple: go to Settings › Apple ID › Subscriptions, tap Nookbond to view, change, or cancel. Cancellation takes effect at the end of the billing period.</p>
-    </details>
+      <section class="card">
+        <h2>Why does Nookbond ask for Notifications or Photos access?</h2>
+        <p><strong>Notifications</strong> are requested only when you turn on focus reminders in Settings — all reminders are scheduled locally on your device. <strong>Add to Photos</strong> is requested only when you save a focus stamp card to your photo library. Choosing a custom avatar uses Apple’s private PhotosPicker and never grants full photo library read access.</p>
+      </section>
+    </main>
 
-    <details>
-      <summary>如何恢复已购买的 Pro？<span class="mask">How do I restore my purchase?</span></summary>
-      <p>在 App「设置 › 专注秘境 Pro」页面点击「恢复购买」，使用同一 Apple ID 即可取回权益。跨设备通用，无需注册任何账号。</p>
-      <p class="en">Open Settings › Nookbond Pro in the app and tap Restore Purchases with the same Apple ID. It carries across devices — no account needed.</p>
-    </details>
+    <!-- CHINESE PANEL -->
+    <main id="panel-zh" class="panel" role="tabpanel" aria-labelledby="tab-zh">
+      <section class="card">
+        <h2>联系支持团队</h2>
+        <p>如果您在使用专注秘境（Nookbond）、备份恢复或订阅过程中遇到任何问题，欢迎通过邮件联系我们，并附上您的 iOS 版本号与 App 版本号（可在「<strong>偏好设置 › 关于专注秘境</strong>」查看）。</p>
+        <!-- TODO: 请将下方 YOUR_SUPPORT_EMAIL@example.com 替换为您的真实联系邮箱 -->
+        <a class="contact-btn" href="mailto:lijun010@qq.com?subject=%E4%B8%93%E6%B3%A8%E7%A7%98%E5%A2%83%20Nookbond%20%E6%94%AF%E6%8C%81">发送支持邮件</a>
+      </section>
 
-    <details>
-      <summary>我的数据存在哪里？换机如何迁移？<span class="mask">Where is my data kept? How do I back up?</span></summary>
-      <p><strong>只存在你的设备上，不上传云端。</strong>建议定期在「设置 › 本地数据与隐私」导出完整备份（JSON 或含场景快照的 ZIP），换机或重装后可直接在同位置导入恢复；清空本地历史记录不会影响你的 Pro 订阅权益。</p>
-      <p class="en">Locally on your device only — nothing is uploaded. Export a full backup (JSON or ZIP with snapshots) from Settings › Local Data &amp; Privacy whenever you like, and import it back on any device. Clearing local history never affects your Pro subscription.</p>
-    </details>
+      <section class="card">
+        <h2>我的数据存在哪里？换机如何迁移？</h2>
+        <p>只存在你的设备上，不上传云端。建议定期在「<strong>偏好设置 › 本地数据与隐私</strong>」导出完整备份（包含专注记录、自建秘境与场景快照的 ZIP 文件），换机或重装后可直接在同位置导入恢复（自动去重合并）；清空本地历史记录不会影响你的 Pro 订阅权益。</p>
+      </section>
 
-    <details>
-      <summary>免费版和 Pro 的区别？<span class="mask">Free vs. Pro?</span></summary>
-      <p>免费版即可长期使用核心专注功能、3 处禅境免费地标（共 9 个席位）、环境声景、本地专注记录与最多 3 处自建秘境。升级 <strong>专注秘境 Pro</strong> 可解锁全部精选 Pro 地标、完整声景与背景音乐以及无限自建秘境。定价与自动续订条款在 App 内及 App Store 均有清楚展示。</p>
-      <p class="en">The free tier includes core focus features, 3 Zen landmarks (9 Spots), ambient soundscapes, local logging, and up to 3 personal nooks. <strong>Nookbond Pro</strong> unlocks all Pro landmarks, the full soundscape &amp; music library, and unlimited personal nooks. Pricing and auto-renewal terms are clearly shown in-app and on the App Store.</p>
-    </details>
+      <section class="card">
+        <h2>免费版和 Pro 的区别？</h2>
+        <p>免费版即可长期使用核心专注功能、3 处禅境免费地标（共 9 个席位）、基础环境声景、本地专注记录与 1 处图书馆自建秘境（并支持限时试听 Pro 音乐声场）。升级<strong>专注秘境 Pro</strong> 可解锁全部 14 处精选 Pro 地标、完整环境声景与专属背景音乐，以及所有空间的无限自建秘境。定价与自动续订条款在 App 内及 App Store 均有清楚展示。</p>
+      </section>
 
-    <details>
-      <summary>音量/静音设置会记住吗？发现异常声音怎么办？<span class="mask">Are volume settings remembered? Sound issues?</span></summary>
-      <p>会。音量与静音状态会自动记忆。若某条声景听起来异常（无声、断点等），请先重新连接音频输出设备；若仍存在问题，请来信附上设备型号与 iOS 版本，我们会尽快排查。</p>
-      <p class="en">Yes, volume and mute states persist automatically. If a soundscape behaves oddly (silence or seams), reconnect your audio output once; if it persists, email us your device model and iOS version.</p>
-    </details>
+      <section class="card">
+        <h2>如何管理、取消或恢复订阅？</h2>
+        <p>所有订阅均由您的 Apple 账户安全管理。如需切换方案或取消自动续订，请前往系统「<strong>设置 › Apple 账户 › 订阅</strong>」（或在 App 内点击「管理订阅与切换方案」）。换机或重装后，在 Pro 页面点击「<strong>恢复购买</strong>」即可同步权益。</p>
+      </section>
 
-    <h2>联系我们</h2>
-    <p>错误报告、功能建议与新空间点子都欢迎来信：<strong><a href="mailto:lijun010@qq.com">lijun010@qq.com</a></strong>。</p>
-    <p class="en">Bug reports, suggestions, and ideas for new sanctuaries are always welcome at <a href="mailto:lijun010@qq.com">lijun010@qq.com</a>.</p>
-  </main>
-  <footer>© 2026 Nookbond · 专注秘境</footer>
+      <section class="card">
+        <h2>为什么会请求通知或相册权限？</h2>
+        <p><strong>本地通知</strong>仅在您于设置中主动开启专注提醒时请求，全部由本机定时触发。<strong>添加到相册</strong>权限仅在您将专注邮票卡片保存至系统相册时请求。上传自定义头像使用系统隐私选择器（PhotosPicker），不会读取您的整个相册。</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Nookbond</span>
+      <div class="footer-links">
+        <a href="privacy.html" id="linkPrivacy">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" id="linkEula">Terms of Use (EULA)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isZh = lang === 'zh';
+      document.documentElement.lang = isZh ? 'zh-Hans' : 'en';
+      document.getElementById('tab-en').setAttribute('aria-selected', String(!isZh));
+      document.getElementById('tab-zh').setAttribute('aria-selected', String(isZh));
+      document.getElementById('panel-en').classList.toggle('active', !isZh);
+      document.getElementById('panel-zh').classList.toggle('active', isZh);
+      document.getElementById('pageTitle').textContent = isZh ? '专注秘境 · 支持与帮助' : 'Nookbond Support';
+      document.getElementById('pageSub').textContent = isZh ? '空间专注选座与沉浸声景' : 'Spatial Focus & Ambient Soundscapes';
+      document.getElementById('linkPrivacy').textContent = isZh ? '隐私政策' : 'Privacy Policy';
+      document.getElementById('linkEula').textContent = isZh ? '服务协议（EULA）' : 'Terms of Use (EULA)';
+      document.title = isZh ? '专注秘境 Nookbond — 支持与帮助' : 'Nookbond — Support & FAQ';
+    }
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('lang') === 'zh') setLang('zh');
+    })();
+  </script>
 </body>
 </html>
